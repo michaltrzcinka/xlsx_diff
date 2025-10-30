@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  xlsx-diff:
+    build: .
+    container_name: xlsx-diff-tool
+    volumes:
+      # Mount the current directory to /data in the container
+      # This allows the tool to access XLSX files from your host machine
+      - ./:/data
+    # Override the command to keep the examples visible
+    # To use: docker-compose run --rm xlsx-diff file1.xlsx file2.xlsx
+    command: --help
+    stdin_open: true
+    tty: true
+
+  create-samples:
+    build: .
+    container_name: xlsx-diff-samples
+    volumes:
+      - ./:/data
+    entrypoint: ["python"]
+    command: ["/data/create_samples.py"]
